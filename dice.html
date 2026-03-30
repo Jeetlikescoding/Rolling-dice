@@ -1,0 +1,46 @@
+<html>
+    <head>
+    <style>
+        body { 
+            text-align: center; 
+            font-family: Helvetica, sans-serif;
+        }
+        #dice { 
+            font-size: 320px;
+    }
+        #dice:hover { 
+            cursor: pointer;
+        }
+    </style>
+    </head>
+    <body> 
+    <div id="dice" onclick="stopstart()"></div>
+    <h1>Welcome to the online dice!</h1>
+    <h3>Instructions: Click on the dice to stop it, it will give you a number, then click it again to roll. Enjoy dicing!</h3>
+    <script> 
+    var dice ; 
+        var dices = ["&#x2680;","&#x2681;","&#x2682;","&#x2683;","&#x2684;","&#x2685;"] ; 
+        var stopped = true; 
+        var t;
+        function change(){
+            var random = Math.floor(Math.random()*6); 
+            dice.innerHTML = dices[random];
+        }         
+            function stopstart(){
+                if(stopped) { stopped = false;
+                t = setInterval(change, 100) ; 
+            }  else { 
+                clearInterval(t); 
+                stopped = true ; 
+
+
+            } 
+            }
+        window.onload = function() {
+            dice = document.getElementById("dice");
+            stopstart();
+            
+        }
+    </script>
+    </body>
+</html>
